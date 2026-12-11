@@ -22,6 +22,7 @@
  * ============================================================================ */
 
 #include <stdio.h>
+#include <vulkan/vulkan.h>
 
 typedef struct {
     const char *primary_stack[3];
@@ -30,15 +31,16 @@ typedef struct {
 } Developer;
 
 int main(void) {
-    Developer selfInfo = {
+    GraphicsProgrammer selfInfo = {
         .primary_stack = {"C", "C++", "Python"},
         .graphics_apis = {"OpenGL", "Vulkan / Native Pipelines"},
-        .philosophies  = {"Modularity", "Zero-Cost Abstractions"}
+        .philosophies  = {"Modularity", "Zero-Cost Abstractions"},
+        .location      = {"1337 UMP6P"}
     };
     VkResult result = vkCreateDeveloper(neovim, &selfInfo, nullptr, &yukari);
     if(result != VK_SUCCESS)
       throw std::runtime_error("try again.");
     
-    return 0;
+    return EXIT_SUCCESS;
 }
 ```
